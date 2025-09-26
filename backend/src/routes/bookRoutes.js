@@ -1,7 +1,7 @@
 import express from "express";
 import cloudinary from "../lib/cloudinary.js";
 import Book from "../models/Book.js";
-import protectRoute from "../middleware/auth.middleware.js";
+import protectRoute from "../middleware/auth.js";
 
 const router = express.Router();
 
@@ -67,7 +67,9 @@ router.get("/", protectRoute, async (req, res) => {
 // get recommended books by the logged in user
 router.get("/user", protectRoute, async (req, res) => {
   try {
-    const books = await Book.find({ user: req.user._id }).sort({ createdAt: -1 });
+    const books = await Book.find({ user: req.user._id }).sort({
+      createdAt: -1,
+    });
     res.json(books);
   } catch (error) {
     console.error("Get user books error:", error.message);
