@@ -1,5 +1,5 @@
-import { create } from "zustand";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { create } from "zustand";
 import { API_URL } from "../constants/api";
 
 export const useAuthStore = create((set) => ({
@@ -23,7 +23,14 @@ export const useAuthStore = create((set) => ({
         }),
       });
 
-      const data = await response.json();
+      const text = await response.text();
+      let data;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (parseError) {
+        console.error("Response was not JSON:", text);
+        throw new Error(`Server error: ${text || "Invalid response"}`);
+      }
 
       if (!response.ok) throw new Error(data.message || "Something went wrong");
 
@@ -54,7 +61,14 @@ export const useAuthStore = create((set) => ({
         }),
       });
 
-      const data = await response.json();
+      const text = await response.text();
+      let data;
+      try {
+        data = text ? JSON.parse(text) : {};
+      } catch (parseError) {
+        console.error("Response was not JSON:", text);
+        throw new Error(`Server error: ${text || "Invalid response"}`);
+      }
 
       if (!response.ok) throw new Error(data.message || "Something went wrong");
 
